@@ -276,19 +276,3 @@ da1   = MaxPoolBack(dp1, a1)               back through pooling
 dz1   = da1 * (z1 > 0)                     back through ReLU
 dwk, dwb, dimg = ConvBack(dz1, image, kernel)
 ```
-
-## 14. Mistakes I made, to avoid next time
-
-- Used `@` where the conv needs `*` (element by element, then sum).
-- Read the patch shape before applying the stride slice.
-- Used the same einsum letter for two different things (filters and channels, or window position and kernel position).
-- Multiplied the bias gradient by the patches. It is only the sum of the errors.
-- Used `:` with index arrays, which does not pair positions one to one.
-- Forgot `return`.
-- Started weights with `np.random.random`. Use `randn * sqrt(2 / (C * kh * kw))`.
-
-## 15. How I check any version
-
-1. The hand example in section 9.
-2. Compare the fast version with the loop version on random inputs, with stride and padding switched on: `np.allclose` must be True for all three results.
-3. Shapes: `dwk` like the kernel, `dwb` like the bias, `dimg` like the input.
